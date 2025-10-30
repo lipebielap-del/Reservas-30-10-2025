@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabela de Reservas Interativa</title>
+  <style>
+    /* Estilos gerais */
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0 10px;
+      background-color: #f9f9f9;
+    }
+    
+    /* Título principal */
+    h1 {
+      color: #00008B;
+      font-weight: bold;
+      text-align: center;
+    }
+    
+    /* Container para o campo de busca */
+    .search-container {
+      margin: 20px auto;
+      width: 70%;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    
+    /* --- ESTILOS PARA FUNCIONALIDADE DE ACORDEÃO --- */
+    .bloco-container {
+        width: 70%;
+        margin: 10px auto;
+    }
+
+    /* Títulos dos blocos (agora clicáveis) */
+    .bloco-header {
+      color: #00008B;
+      font-weight: bold;
+      margin-top: 10px;
+      margin-bottom: 0;
+      padding: 15px;
+      background-color: #e7e7ff;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      user-select: none; /* Impede a seleção do texto ao clicar */
+      transition: background-color 0.2s;
+      text-align: left; /* Alinha o texto do título à esquerda */
+    }
+
+    .bloco-header:hover {
+      background-color: #d8d8ff;
+    }
+
+    /* Ícone de '+' e '-' para indicar o estado */
+    .bloco-header::after {
+      content: '\002B'; /* Símbolo de '+' */
+      font-size: 20px;
+      font-weight: bold;
+      color: #00008B;
+      float: right;
+      margin-left: 5px;
+      transition: transform 0.2s;
+    }
+
+    .bloco-header.active::after {
+      content: "\2212"; /* Símbolo de '-' */
+    }
+
+    /* Conteúdo expansível (onde a tabela fica) */
+    .content {
+      padding: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      background-color: white;
+      border: 1px solid #ddd;
+      border-top: none;
+    }
+    
+    /* Estilos da tabela */
+    table {
+      width: 100%; /* Ocupa 100% do seu container */
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd; /* Aplica borda em todos os lados */
+    }
+    
+    th {
+      background-color: #00008B;
+      color: white;
+      text-align: left;
+    }
+
+    td {
+      background-color: white;
+      color: #333;
+      text-align: left;
+    }
+
+    td:nth-child(1), td:nth-child(2), td:nth-child(3) {
+      font-weight: bold;
+      color: #00008B;
+    }
+
+    td:nth-child(1) {
+      text-align: center;
+    }
+    
+    tbody tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    tbody tr:hover {
+      background-color: #e0e0ff;
+    }
+
+    /* --- AJUSTES PARA MELHOR VISUALIZAÇÃO NO CELULAR --- */
+    @media screen and (max-width: 768px) {
+      .bloco-container,
+      .search-container {
+        width: 95%; /* Ocupa quase toda a largura da tela */
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Reservas - DIA 30/10/2025</h1>
+  
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Digite para buscar por sala, horário ou bloco...">
+  </div>
+
+  <div class="bloco-container">
+    <h2 class="bloco-header">Bloco 6</h2>
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Sala</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>08:00 - 08:30</td><td>Sala 12</td><td></td></tr>
+          <tr><td>08:00 - 10:00</td><td>Auditório Professor Joaquim Lauer</td><td>3P12 - Professor Gustavo</td></tr>
+          <tr><td>08:00 - 12:00</td><td>Sala 10</td><td></td></tr>
+          <tr><td>08:00 - 12:00</td><td>Sala 11</td><td></td></tr>
+          <tr><td>10:00 - 12:00</td><td>Auditório Professor Joaquim Lauer</td><td>3P12 - Professora Camila Ped</td></tr>
+          <tr><td>13:00 - 15:00</td><td>Auditório Professor Joaquim Lauer</td><td>3P12 - Professora Lígia</td></tr>
+          <tr><td>13:30 - 15:00</td><td>Auditório de Medicina</td><td>Samuel - 3P9</td></tr>
+          <tr><td>13:30 - 17:00</td><td>Sala 11</td><td></td></tr>
+          <tr><td>13:30 - 17:30</td><td>Sala 12</td><td></td></tr>
+          <tr><td>15:00 - 17:00</td><td>Auditório de Medicina</td><td>3P9 - Professora Lígia</td></tr>
+          <tr><td>15:30 - 17:00</td><td>Sala 10</td><td></td></tr>
+          <tr><td>17:30 - 19:00</td><td>Auditório Professor Joaquim Lauer</td><td>Prof. Felipe - 2P9</td></tr>
+          <tr><td>18:00 - 20:00</td><td>Sala 10</td><td></td></tr>
+          <tr><td>18:30 - 19:00</td><td>Sala 12</td><td></td></tr>
+          <tr><td>19:00 - 21:00</td><td>Auditório de Medicina</td><td>2P12 - Professora Jéssica</td></tr>
+          <tr><td>19:00 - 21:00</td><td>Auditório de Odontologia</td><td>Oficina ENADE ADM/PGER/CCONT - Reginaldo</td></tr>
+          <tr><td>19:00 - 21:00</td><td>Sala 11</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bloco-container">
+    <h2 class="bloco-header">Bloco 7</h2>
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Sala</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>08:00 - 12:00</td><td>Sala 47</td><td></td></tr>
+          <tr><td>08:00 - 13:00</td><td>Sala 20/21</td><td></td></tr>
+          <tr><td>08:00 - 13:00</td><td>Sala 32/33</td><td></td></tr>
+          <tr><td>08:00 - 13:00</td><td>Sala 42</td><td></td></tr>
+          <tr><td>08:00 - 13:00</td><td>Sala 44</td><td></td></tr>
+          <tr><td>08:00 - 13:00</td><td>Sala 45</td><td></td></tr>
+          <tr><td>08:00 - 13:00</td><td>Sala 46</td><td></td></tr>
+          <tr><td>10:00 - 12:00</td><td>Sala 43</td><td></td></tr>
+          <tr><td>13:30 - 15:00</td><td>Auditório Dona Etelvina</td><td>Aula MED - Karin</td></tr>
+          <tr><td>13:30 - 16:00</td><td>Sala 42</td><td></td></tr>
+          <tr><td>13:30 - 17:30</td><td>Sala 36</td><td></td></tr>
+          <tr><td>13:30 - 17:30</td><td>Sala 44</td><td></td></tr>
+          <tr><td>14:00 - 15:30</td><td>Sala 25</td><td></td></tr>
+          <tr><td>15:00 - 16:00</td><td>Sala 43</td><td></td></tr>
+          <tr><td>16:30 - 17:30</td><td>Auditório Dona Etelvina</td><td>Aula MED - Patricia Mincoff</td></tr>
+          <tr><td>17:30 - 20:00</td><td>Sala 45</td><td></td></tr>
+          <tr><td>17:30 - 22:30</td><td>Sala 44</td><td></td></tr>
+          <tr><td>18:00 - 20:00</td><td>Sala 20/21</td><td></td></tr>
+          <tr><td>18:00 - 20:00</td><td>Auditório Dona Etelvina</td><td>Aula MED - Karin</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bloco-container">
+    <h2 class="bloco-header">Bloco 8</h2>
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Sala</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>08:00 - 12:00</td><td>Sala 10</td><td></td></tr>
+          <tr><td>08:00 - 22:30</td><td>Hall Bloco 8</td><td>XIV Encontro Internacional de Produção Científica Unicesumar - Sandra</td></tr>
+          <tr><td>10:00 - 12:00</td><td>Sala 03</td><td></td></tr>
+          <tr><td>14:00 - 16:00</td><td>Sala 03</td><td></td></tr>
+          <tr><td>15:30 - 18:00</td><td>Sala 08</td><td></td></tr>
+          <tr><td>17:00 - 18:00</td><td>Sala 09</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="bloco-container">
+    <h2 class="bloco-header">Bloco 10</h2>
+    <div class="content">
+      <table>
+        <thead>
+          <tr>
+            <th>Horário</th>
+            <th>Sala</th>
+            <th>Observação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>08:00 - 22:30</td><td>Sala 01</td><td></td></tr>
+          <tr><td>08:00 - 22:30</td><td>Sala 26</td><td></td></tr>
+          <tr><td>13:30 - 17:00</td><td>Sala 18</td><td></td></tr>
+          <tr><td>19:00 - 22:30</td><td>Auditório Carlos Alexandre</td><td>Palestra Direito Sistema Prisional - Camila</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  
+  // --- FUNCIONALIDADE DE ACORDEÃO (EXPANDIR/RECOLHER) ---
+  const headers = document.querySelectorAll('.bloco-header');
+  headers.forEach(header => {
+    header.addEventListener('click', function() {
+      this.classList.toggle('active');
+      const content = this.nextElementSibling;
+      
+      if (content.style.maxHeight) {
+        content.style.maxHeight = null; // Recolhe o bloco
+      } else {
+        content.style.maxHeight = content.scrollHeight + "px"; // Expande o bloco
+      } 
+    });
+  });
+
+  // --- FUNCIONALIDADE DE BUSCA EM TEMPO REAL ---
+  const searchInput = document.getElementById('searchInput');
+  if (searchInput) {
+    searchInput.addEventListener('keyup', function() {
+      const filter = searchInput.value.toLowerCase();
+      const containers = document.querySelectorAll('.bloco-container');
+      
+      containers.forEach(container => {
+        let hasVisibleRows = false;
+        const rows = container.querySelectorAll('tbody tr');
+        const header = container.querySelector('.bloco-header');
+        const content = container.querySelector('.content');
+
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          if (text.includes(filter)) {
+            row.style.display = '';
+            hasVisibleRows = true;
+          } else {
+            row.style.display = 'none';
+          }
+        });
+
+        // Se a busca encontrar algo, expande o bloco correspondente
+        if (hasVisibleRows) {
+          container.style.display = '';
+          if (!header.classList.contains('active')) {
+              header.classList.add('active');
+              content.style.maxHeight = content.scrollHeight + "px";
+          }
+        } else {
+          // Se não houver texto correspondente, esconde o container do bloco
+          if (filter !== "") {
+             container.style.display = 'none';
+          }
+        }
+
+        // Se a busca estiver vazia, recolhe todos os blocos e mostra todos os containers
+        if (filter === "") {
+            header.classList.remove('active');
+            content.style.maxHeight = null;
+            container.style.display = ''; 
+            rows.forEach(row => row.style.display = ''); // Garante que as linhas voltem a aparecer
+        }
+      });
+    });
+  }
+});
+</script>
+
+</body>
+</html>
